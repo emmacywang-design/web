@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneAD 2027 · Web 字級表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="onead-type-scale.css">
+<style>
+  :root{
+    --orbit:#0A0FE1; --spark:#FF7800;
+    --paper:#F6F7FA; --mist:#EDEFF4; --white:#fff;
+    --ink:#0A0C16; --muted:#4C5466; --line:#DCE0E8;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+  .wrap{width:min(calc(100% - 96px),1280px);margin:0 auto}
+  @media(max-width:760px){.wrap{width:calc(100% - 36px)}}
+
+  header{padding:96px 0 56px}
+  header .t-body{color:var(--muted);margin-top:20px}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  section > .t-headline{margin-bottom:12px}
+  section > .t-body{color:var(--muted);margin-bottom:40px}
+
+  /* 字級列表 */
+  .scale{display:flex;flex-direction:column;gap:12px}
+  .level{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:center;
+    padding:28px 32px;background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .level .spec{display:flex;flex-direction:column;gap:6px}
+  .level .spec .name{font:700 17px/1.4 var(--font-sans)}
+  .level .spec .t-caption{color:var(--muted)}
+  .level .spec code{font:500 12px/1.5 var(--font-sans);color:var(--orbit);background:#EEF0FF;border-radius:6px;padding:4px 10px;align-self:flex-start}
+  .level .sample{min-width:0}
+  .level .sample .t-stat{color:var(--orbit)}
+  .level .sample .t-stat small{font-size:.32em;letter-spacing:0;margin-left:.15em;color:var(--ink)}
+  .level .sample .t-label{color:var(--muted)}
+  @media(max-width:900px){.level{grid-template-columns:1fr;gap:16px;padding:24px}}
+
+  /* 規格表 */
+  .table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--line);border-radius:20px}
+  table{width:100%;border-collapse:collapse;min-width:820px}
+  th,td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);font-size:var(--fs-caption);line-height:1.6;white-space:nowrap}
+  th{font-weight:700;background:var(--mist)}
+  tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums}
+  td .hl{color:var(--orbit);font-weight:700}
+
+  /* 使用規則 */
+  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .rule{padding:28px 32px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px}
+  .rule .t-title{font-size:20px}
+  .rule .t-body{color:var(--muted);margin-top:10px}
+  .rule.do{border-color:rgba(10,15,225,.25)}
+  .rule.do .t-title{color:var(--orbit)}
+  @media(max-width:760px){.rules{grid-template-columns:1fr}.rule{padding:24px}}
+
+  /* 對照 */
+  .mapping td:nth-child(3){color:var(--muted)}
+  footer{padding:48px 0 80px;border-top:1px solid var(--line)}
+  footer .t-caption{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="t-label">OneAD 2027 · Visual Identity</p>
+  <h1 class="t-display" style="margin-top:16px">Web 字級表</h1>
+  <p class="t-body">參考 Apple 官網「依溝通區塊決定字級」的分層，縮減成 8 級。全站只用 Noto Sans TC，字重只用 400、500、700。字級在手機 390px 到桌機 1440px 之間線性縮放，縮放視窗就能看到變化。</p>
+</header>
+
+<main>
+<section class="wrap">
+  <h2 class="t-headline">八個層級</h2>
+  <p class="t-body">由大到小排列。右邊的範例直接套用 CSS token，看到的就是實際大小。</p>
+
+  <div class="scale">
+    <div class="level">
+      <div class="spec"><span class="name">數據大字 Stat</span><span class="t-caption">84 → 152px · 700 · 行高 0.9</span><code>.t-stat</code></div>
+      <div class="sample"><p class="t-stat">87<small>%</small></p></div>
+    </div>
+    <div class="level">
+      <div class="spec"><span class="name">展示大標 Display</span><span class="t-caption">40 → 80px · 700 · 行高 1.12</span><code>.t-display</code></div>
+      <div class="sample"><p class="t-display">讓每一次曝光都算數</p></div>
+    </div>
+    <div class="level">
+      <div class="spec"><span class="name">區塊標題 Headline</span><span class="t-caption">32 → 56px · 700 · 行高 1.2</span><code>.t-headline</code></div>
+      <div class="sample"><p class="t-headline">三大智能核心</p></div>
+    </div>
+    <div class="level">
+      <div class="spec"><span class="name">卡片標題 Title</span><span class="t-caption">22 → 28px · 700 · 行高 1.4</span><code>.t-title</code></div>
+      <div class="sample"><p class="t-title">AI 受眾洞察</p></div>
+    </div>
+    <div class="level">
+      <div class="spec"><span class="name">重點描述 Lead</span><span class="t-caption">17 → 20px · 500 · 行高 1.75</span><code>.t-lead</code></div>
+      <div class="sample"><p class="t-lead">從受眾、版位到成效，用數據替品牌找到對的人。</p></div>
+    </div>
+    <div class="level">
+      <div class="spec"><span class="name">內文 Body</span><span class="t-caption">15 → 17px · 400 · 行高 1.85</span><code>.t-body</code></div>
+      <div class="sample"><p class="t-body">OneAD 結合影音廣告技術與第一方數據，協助廣告主在多元媒體環境中精準觸及目標族群，並以可驗證的成效指標持續優化每一檔活動。</p></div>
+    </div>
+    <div class="level">
+      <div class="spec"><span class="name">註解 Caption</span><span class="t-caption">13 → 14px · 400 · 行高 1.6</span><code>.t-caption</code></div>
+      <div class="sample"><p class="t-caption">* 數據來源：OneAD 2026 年第三季平台統計，實際成效依活動設定而異。</p></div>
+    </div>
+    <div class="level">
+      <div class="spec"><span class="name">標籤 Label</span><span class="t-caption">11 → 12px · 500 · 字距 0.14em</span><code>.t-label</code></div>
+      <div class="sample"><p class="t-label">Case Study · 2026</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="t-headline">規格表</h2>
+  <p class="t-body">和 Apple 的分層對照。最大的差別是把 Apple 用在產品照旁的 120px 大標，改成只給「數字」使用。OneAD 沒有實體產品可拍，數據就是最有說服力的主角。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>層級</th><th>Token</th><th>手機</th><th>桌機</th><th>字重</th><th>行高</th><th>字距</th><th>Apple 對照</th><th>用在哪裡</th></tr></thead>
+      <tbody>
+        <tr><td>數據大字</td><td>--fs-stat</td><td class="num">84</td><td class="num">152</td><td>700</td><td>0.9</td><td>-0.05em</td><td>展示大標 &gt;120</td><td>關鍵成效數字，一頁最多 1–2 處</td></tr>
+        <tr><td>展示大標</td><td>--fs-display</td><td class="num">40</td><td class="num">80</td><td>700</td><td>1.12</td><td>-0.03em</td><td>標語 72–100</td><td>Hero H1、頁尾收尾大標</td></tr>
+        <tr><td>區塊標題</td><td>--fs-headline</td><td class="num">32</td><td class="num">56</td><td>700</td><td>1.2</td><td>-0.03em</td><td>區塊標題 40–64</td><td>每個 section 的 H2</td></tr>
+        <tr><td>卡片標題</td><td>--fs-title</td><td class="num">22</td><td class="num">28</td><td>700</td><td>1.4</td><td>-0.02em</td><td>重點描述 24–32</td><td>卡片、特點、文章列表的 H3</td></tr>
+        <tr><td>重點描述</td><td>--fs-lead</td><td class="num">17</td><td class="num">20</td><td>500</td><td>1.75</td><td>0</td><td>描述 17–21（上緣）</td><td>標題下的引言、卡片重點句</td></tr>
+        <tr><td>內文</td><td>--fs-body</td><td class="num">15</td><td class="num">17</td><td>400</td><td>1.85</td><td>0</td><td>描述 17–21（下緣）</td><td>一般段落，最大寬度 38em</td></tr>
+        <tr><td>註解</td><td>--fs-caption</td><td class="num">13</td><td class="num">14</td><td>400</td><td>1.6</td><td>0</td><td>次要訊息 14</td><td>圖說、數據來源、表格</td></tr>
+        <tr><td>標籤</td><td>--fs-label</td><td class="num">11</td><td class="num">12</td><td>500</td><td>1.5</td><td>0.14em</td><td>最小字 12</td><td>英文大寫小標、日期，<span class="hl">不放中文</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="t-headline">使用規則</h2>
+  <p class="t-body">字級表要有用，關鍵是「不在表外另開字級」。以下是套用時的六條規則。</p>
+  <div class="rules">
+    <div class="rule do"><h3 class="t-title">一個畫面只有一個主角</h3><p class="t-body">同一個視窗內，數據大字和展示大標只能出現其中一個，留白讓它被看見。</p></div>
+    <div class="rule do"><h3 class="t-title">數據大字只給真的數字</h3><p class="t-body">用 Orbit Blue 或主文字色，不要拿來放中文標語。橘色留給星芒和關鍵字，不用在大面積文字上。</p></div>
+    <div class="rule do"><h3 class="t-title">相鄰層級差距要夠</h3><p class="t-body">標題之間至少差 1.4 倍，例如 56 → 28。差距太小，讀者分不出誰比較重要。</p></div>
+    <div class="rule do"><h3 class="t-title">中文最小 13px</h3><p class="t-body">手機內文不低於 15px。12px 以下只放英文大寫和數字，中文字在這個大小筆畫會糊掉。</p></div>
+    <div class="rule"><h3 class="t-title">不要另開字級</h3><p class="t-body">遇到「好像需要 36px」的情況，先改內容或排版，不要新增一個表外的大小。真的需要，就回來修改這張表。</p></div>
+    <div class="rule"><h3 class="t-title">不要用 600 和 900</h3><p class="t-body">字重只用 400、500、700。Noto Sans TC 的 900 在大字上太黑太擠，會壓過畫面。</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="t-headline">現有頁面對照</h2>
+  <p class="t-body">「人才與文化」頁目前用了 11 種以上的標題大小和 4 種字重（500、600、700、900）。改用這張表後的對應如下，供下一步整理參考。</p>
+  <div class="table-wrap">
+    <table class="mapping">
+      <thead><tr><th>位置</th><th>目前</th><th>問題</th><th>改用</th></tr></thead>
+      <tbody>
+        <tr><td>Hero H1</td><td>44–67px · 700</td><td>大致符合</td><td>--fs-display</td></tr>
+        <tr><td>Section H2（通用）</td><td>48–82px · 900</td><td>比 Hero 還大，字重 900</td><td>--fs-headline</td></tr>
+        <tr><td>Traits／Life／Journal H2</td><td>44–64px · 600–700</td><td>和上一列不一致</td><td>--fs-headline</td></tr>
+        <tr><td>Join 收尾大標</td><td>50–100px · 900</td><td>全頁最大，蓋過 Hero</td><td>--fs-display</td></tr>
+        <tr><td>Trait 編號</td><td>44–64px · 700</td><td>編號跟標題一樣大</td><td>--fs-headline</td></tr>
+        <tr><td>Bento 數字 10／3</td><td>96–152px · 700</td><td>符合</td><td>--fs-stat</td></tr>
+        <tr><td>Trait H3</td><td>23–30px · 600</td><td>字重 600</td><td>--fs-title</td></tr>
+        <tr><td>Journal 主文章 H3</td><td>30–46px · 600</td><td>介於兩級之間</td><td>--fs-headline 或 --fs-title</td></tr>
+        <tr><td>Journal 列表 H3</td><td>20–27px · 600</td><td>字重 600</td><td>--fs-title</td></tr>
+        <tr><td>Benefit 文字、引言</td><td>15–18px · 500</td><td>符合</td><td>--fs-lead</td></tr>
+        <tr><td>Section lede、內文</td><td>14–17px</td><td>手機 14px 偏小</td><td>--fs-body</td></tr>
+        <tr><td>Story meta、folio</td><td>10–12px</td><td>10px 太小</td><td>--fs-label</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p class="t-caption">檔案：vi-system/onead-type-scale.css（token 與 class）· onead-type-scale.html（本頁）。字級分層參考 Block Studio〈希望做的跟 Apple 官網一樣：風格指南篇〉（2023），數值依 OneAD 2027 VI 方向調整。</p>
+</footer>
+
+</body>
+</html>

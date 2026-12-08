@@ -1,0 +1,52 @@
+/* ==========================================================================
+   OneAD 2027 · Web Type Scale
+   參考 Apple 官網「依溝通區塊決定字級」的分層，縮成適合 B2B 的 8 級。
+   字體：Noto Sans TC（中英共用，單一字體）
+   字重：只用 400 / 500 / 700
+   流體字級：390px（手機）→ 1440px（桌機）之間線性縮放，超出範圍就固定
+   ========================================================================== */
+
+:root{
+  --font-sans:'Noto Sans TC',sans-serif;
+
+  /* ---- 字級（手機最小值 → 桌機最大值） ---- */
+  --fs-stat:     clamp(84px, 58.74px + 6.476vw, 152px); /* 數據大字   84 → 152 */
+  --fs-display:  clamp(40px, 25.14px + 3.810vw,  80px); /* 展示大標   40 → 80  */
+  --fs-headline: clamp(32px, 23.09px + 2.286vw,  56px); /* 區塊標題   32 → 56  */
+  --fs-title:    clamp(22px, 19.77px + 0.571vw,  28px); /* 卡片標題   22 → 28  */
+  --fs-lead:     clamp(17px, 15.89px + 0.286vw,  20px); /* 重點描述   17 → 20  */
+  --fs-body:     clamp(15px, 14.26px + 0.190vw,  17px); /* 內文       15 → 17  */
+  --fs-caption:  clamp(13px, 12.63px + 0.095vw,  14px); /* 註解       13 → 14  */
+  --fs-label:    clamp(11px, 10.63px + 0.095vw,  12px); /* 標籤       11 → 12（僅英文／數字） */
+
+  /* ---- 行高 ---- */
+  --lh-stat:.9;
+  --lh-display:1.12;
+  --lh-headline:1.2;
+  --lh-title:1.4;
+  --lh-lead:1.75;
+  --lh-body:1.85;
+  --lh-caption:1.6;
+  --lh-label:1.5;
+
+  /* ---- 字距 ---- */
+  --ls-stat:-.05em;
+  --ls-display:-.03em;
+  --ls-headline:-.03em;
+  --ls-title:-.02em;
+  --ls-label:.14em;
+
+  /* ---- 行長 ---- */
+  --measure-body:38em;  /* 內文最大寬度，約 36–40 個中文字 */
+  --measure-lead:32em;
+}
+
+/* ---- 對應的 class，可直接套用 ---- */
+.t-stat    {font:700 var(--fs-stat)/var(--lh-stat) var(--font-sans);letter-spacing:var(--ls-stat);font-variant-numeric:tabular-nums}
+.t-display {font:700 var(--fs-display)/var(--lh-display) var(--font-sans);letter-spacing:var(--ls-display);text-wrap:balance}
+.t-headline{font:700 var(--fs-headline)/var(--lh-headline) var(--font-sans);letter-spacing:var(--ls-headline);text-wrap:balance}
+.t-title   {font:700 var(--fs-title)/var(--lh-title) var(--font-sans);letter-spacing:var(--ls-title);text-wrap:balance}
+.t-lead    {font:500 var(--fs-lead)/var(--lh-lead) var(--font-sans);max-width:var(--measure-lead);text-wrap:pretty}
+.t-body    {font:400 var(--fs-body)/var(--lh-body) var(--font-sans);max-width:var(--measure-body);text-wrap:pretty}
+.t-caption {font:400 var(--fs-caption)/var(--lh-caption) var(--font-sans)}
+.t-label   {font:500 var(--fs-label)/var(--lh-label) var(--font-sans);letter-spacing:var(--ls-label);text-transform:uppercase}
